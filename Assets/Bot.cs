@@ -12,7 +12,12 @@ public class Bot : MonoBehaviour
     void Start()
     {
         agent = this.GetComponent<NavMeshAgent>();
-        ds = this.GetComponent<Drive>();
+        if(target == null)
+        {
+            target = GameObject.FindGameObjectWithTag("cop");
+        }
+        ds = target.GetComponent<Drive>();
+
     }
 
     void Seek(Vector3 location)
@@ -32,6 +37,7 @@ public class Bot : MonoBehaviour
 
         float relativeHeading = Vector3.Angle(this.transform.forward, this.transform.TransformVector(target.transform.forward));
         float toTarget = Vector3.Angle(this.transform.forward, this.transform.TransformVector(targetDir));
+
 
         if((toTarget > 90 && relativeHeading < 20) || ds.currentSpeed < 0.01f)
         {
